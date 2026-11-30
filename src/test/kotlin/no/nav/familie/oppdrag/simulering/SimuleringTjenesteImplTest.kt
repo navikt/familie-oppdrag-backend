@@ -59,6 +59,19 @@ internal class SimuleringTjenesteImplTest {
     }
 
     @Test
+    fun `simulerer og lagrer utbetalingsoppdrag uten sluttdato`() {
+        val mal = lagTestUtbetalingsoppdragForFGBMedEttBarn()
+        val utbetalingsoppdrag = mal.copy(utbetalingsperiode = mal.utbetalingsperiode.map { it.copy(vedtakdatoTom = null) })
+
+        val resultat = simuleringTjeneste.utførSimuleringOghentDetaljertSimuleringResultat(utbetalingsoppdrag)
+
+        assertNotNull(resultat)
+        val lagret = simuleringLagerTjeneste.finnAlleSimuleringsLager().single()
+        assertTrue { !lagret.requestXml.contains("datoVedtakTom") }
+        assertNotNull(lagret.responseXml)
+    }
+
+    @Test
     fun `utførSimuleringOghentDetaljertSimuleringResultat skal lagre request og respons`() {
         val utbetalingsoppdrag = lagTestUtbetalingsoppdragForFGBMedEttBarn()
 

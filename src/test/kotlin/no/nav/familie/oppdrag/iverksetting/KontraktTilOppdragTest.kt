@@ -1,5 +1,6 @@
 package no.nav.familie.oppdrag.iverksetting
 
+import no.nav.familie.kontrakter.felles.jsonMapper
 import no.nav.familie.kontrakter.felles.oppdrag.Opphør
 import no.nav.familie.kontrakter.felles.oppdrag.Utbetalingsoppdrag
 import no.nav.familie.kontrakter.felles.oppdrag.Utbetalingsperiode
@@ -9,14 +10,18 @@ import no.trygdeetaten.skjema.oppdrag.OppdragsLinje150
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Assertions
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.ValueSource
+import tools.jackson.databind.node.ObjectNode
 import java.math.BigDecimal
 import java.time.LocalDate
 
 class KontraktTilOppdragTest {
     private val iDag: LocalDate = LocalDate.now()
 
-    @Test
-    fun `løpende periode og opphør mappes uten sluttdato`() {
+    @ParameterizedTest
+    @ValueSource(booleans = [true, false])
+    fun `løpende periode og opphør mappes uten sluttdato`(eksplisittNull: Boolean) {
         val mal = utbetalingsoppdragMedTilfeldigAktoer()
         val løpendePeriode = mal.utbetalingsperiode.single().copy(vedtakdatoTom = null, opphør = null)
         val utbetalingsoppdrag =
@@ -28,7 +33,13 @@ class KontraktTilOppdragTest {
                     ),
             )
 
-        val oppdrag110 = OppdragMapper().tilOppdrag110(utbetalingsoppdrag)
+        val json = jsonMapper.valueToTree<ObjectNode>(utbetalingsoppdrag)
+        json["utbetalingsperiode"].forEach {
+            val periode = it as ObjectNode
+            if (eksplisittNull) periode.putNull("vedtakdatoTom") else periode.remove("vedtakdatoTom")
+        }
+        val deserialisert = jsonMapper.treeToValue(json, Utbetalingsoppdrag::class.java)
+        val oppdrag110 = OppdragMapper().tilOppdrag110(deserialisert)
 
         Assertions.assertNull(oppdrag110.oppdragsLinje150[0].datoVedtakTom)
         Assertions.assertNull(oppdrag110.oppdragsLinje150[1].datoVedtakTom)
