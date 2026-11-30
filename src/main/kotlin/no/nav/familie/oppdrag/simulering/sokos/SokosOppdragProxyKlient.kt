@@ -15,13 +15,13 @@ class SokosOppdragProxyKlient(
 ) {
     fun simulerBeregning(
         request: SokosSimulerBeregningRequest,
-        behandlingsnummer: Behandlingsnummer,
+        behandlingsnummer: String,
     ): SokosSimulerBeregningResponse =
         try {
             restClient
                 .post()
                 .uri("$sokosOppdragProxyUrl/api/osSimulerBeregningApi/simulerBeregning")
-                .header(BEHANDLINGSNUMMER_HEADER, behandlingsnummer.kode)
+                .header(BEHANDLINGSNUMMER_HEADER, behandlingsnummer)
                 .body(request)
                 .retrieve()
                 .body<SokosSimulerBeregningResponse>() ?: error("Tomt svar fra sokos-oppdrag-proxy")

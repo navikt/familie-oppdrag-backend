@@ -1,5 +1,6 @@
 package no.nav.familie.oppdrag.simulering.sokos
 
+import no.nav.familie.kontrakter.felles.Tema
 import no.nav.familie.oppdrag.simulering.util.lagTestUtbetalingsoppdragForFGBMedEttBarn
 import org.junit.jupiter.api.Test
 import org.springframework.http.HttpHeaders
@@ -24,7 +25,7 @@ class SokosOppdragProxyKlientTest {
         server
             .expect(requestTo("http://sokos/api/osSimulerBeregningApi/simulerBeregning"))
             .andExpect(header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE))
-            .andExpect(header(SokosOppdragProxyKlient.BEHANDLINGSNUMMER_HEADER, Behandlingsnummer.BA.kode))
+            .andExpect(header(SokosOppdragProxyKlient.BEHANDLINGSNUMMER_HEADER, Tema.BAR.behandlingsnummer))
             .andExpect(
                 jsonPath("$.OsSimulerBeregningOperation.ZS1ICont.requestSimulering.oppdrag.fagsystemId")
                     .value(utbetalingsoppdrag.saksnummer),
@@ -32,7 +33,11 @@ class SokosOppdragProxyKlientTest {
         val request = SokosSimulerBeregningRequestMapper.tilSokosSimulerBeregningRequest(utbetalingsoppdrag)
 
         // Act
-        val respons = SokosOppdragProxyKlient("http://sokos", restClientBuilder.build()).simulerBeregning(request, Behandlingsnummer.BA)
+        val respons =
+            SokosOppdragProxyKlient(
+                "http://sokos",
+                restClientBuilder.build(),
+            ).simulerBeregning(request, Tema.BAR.behandlingsnummer)
 
         // Assert
         server.verify()

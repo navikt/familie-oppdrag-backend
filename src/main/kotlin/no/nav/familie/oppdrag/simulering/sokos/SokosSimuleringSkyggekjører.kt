@@ -1,6 +1,7 @@
 package no.nav.familie.oppdrag.simulering.sokos
 
 import io.micrometer.core.instrument.Metrics
+import no.nav.familie.kontrakter.felles.Tema
 import no.nav.familie.kontrakter.felles.jsonMapper
 import no.nav.familie.kontrakter.felles.oppdrag.Utbetalingsoppdrag
 import no.nav.familie.kontrakter.felles.simulering.DetaljertSimuleringResultat
@@ -58,8 +59,13 @@ class SokosSimuleringSkyggekjører(
         soapResultat: DetaljertSimuleringResultat,
     ) {
         try {
+            val behandlingsnummer = behandlingsnummerFraFagsystem(utbetalingsoppdrag.fagSystem)
+            if (behandlingsnummer == null) {
+                tell("ikke_stottet", utbetalingsoppdrag)
+                logger.warn("Skyggesimulering ikke startet. Mangler behandlingsnummer for fagsystem: ${utbetalingsoppdrag.fagSystem}")
+                return
+            }
             val request = SokosSimulerBeregningRequestMapper.tilSokosSimulerBeregningRequest(utbetalingsoppdrag)
-            val behandlingsnummer = Behandlingsnummer.fraFagsystem(utbetalingsoppdrag.fagSystem)
             val respons =
                 Metrics
                     .timer("simulering.skyggekjoring.tid", "fagsystem", utbetalingsoppdrag.fagSystem)
@@ -104,25 +110,13 @@ class SokosSimuleringSkyggekjører(
         internal const val KØSTØRRELSE = 50
         private val logger = LoggerFactory.getLogger(SokosSimuleringSkyggekjører::class.java)
         private val secureLogger = LoggerFactory.getLogger("secureLogger")
-    }
-}
 
-// Behandlingsnummer fra behandlingskatalogen
-enum class Behandlingsnummer(
-    val kode: String,
-) {
-    BA("B284"),
-    KS("B278"),
-    EF("B288"),
-    ;
-
-    companion object {
-        fun fraFagsystem(fagsystem: String): Behandlingsnummer =
+        internal fun behandlingsnummerFraFagsystem(fagsystem: String): String? =
             when (fagsystem) {
-                "BA" -> BA
-                "KS" -> KS
-                "EFOG", "EFBT", "EFSP" -> EF
-                else -> throw IllegalArgumentException("Ingen behandlingsnummer for fagsystem=$fagsystem")
+                "BA" -> Tema.BAR.behandlingsnummer
+                "KS" -> Tema.KON.behandlingsnummer
+                "EFOG", "EFBT", "EFSP" -> Tema.ENF.behandlingsnummer
+                else -> null
             }
     }
 }
