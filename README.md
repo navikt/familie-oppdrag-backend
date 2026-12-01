@@ -28,13 +28,14 @@ colima start --vm-type=vz --vz-rosetta
 ![Docker desktop](./src/test/resources/doc/docker-desktop.png)
 
 #### Podman
-Fra Podman 5.6 er Rosetta skrudd av som standard, og for å bruke det kreves macOS 26 (Tahoe). Legg til følgende i
-`~/.config/containers/containers.conf`:
+Fra Podman 5.6 (også 6.x) er Rosetta skrudd av som standard, og for å bruke det kreves macOS 26 (Tahoe).
+Legg til følgende i `~/.config/containers/containers.conf`:
 ```
 [machine]
 rosetta = true
 ```
-På Podman 5.6–5.8 må du i tillegg kjøre `podman machine ssh "sudo touch /etc/containers/enable-rosetta"`.
+Bare på Podman 5.6–5.8 må du i tillegg kjøre `podman machine ssh "sudo touch /etc/containers/enable-rosetta"`.
+Fra 6.0 trengs ikke dette.
 
 Restart maskinen og sjekk at Rosetta er aktiv:
 ```
