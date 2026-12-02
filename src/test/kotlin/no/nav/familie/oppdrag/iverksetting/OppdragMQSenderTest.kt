@@ -9,7 +9,7 @@ import no.nav.familie.oppdrag.util.Containers
 import no.trygdeetaten.skjema.oppdrag.ObjectFactory
 import no.trygdeetaten.skjema.oppdrag.Oppdrag
 import no.trygdeetaten.skjema.oppdrag.Oppdrag110
-import org.junit.jupiter.api.Assertions
+import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.condition.DisabledIfEnvironmentVariable
 import org.springframework.jms.annotation.EnableJms
@@ -69,7 +69,7 @@ class OppdragMQSenderTest {
     fun skal_ikke_sende_oppdrag_når_skrudd_av() {
         val oppdragSender = OppdragSenderMQ(jmsTemplate, "false", TESTKØ)
 
-        Assertions.assertThrows(UnsupportedOperationException::class.java) {
+        assertThrows(UnsupportedOperationException::class.java) {
             oppdragSender.sendOppdrag(lagTestOppdrag())
         }
 

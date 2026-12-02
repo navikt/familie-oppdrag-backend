@@ -15,7 +15,8 @@ import no.nav.familie.oppdrag.repository.TidligereKjørteGrensesnittavstemminger
 import no.nav.familie.oppdrag.service.GrensesnittavstemmingService
 import no.nav.familie.oppdrag.util.TestConfig
 import no.nav.familie.oppdrag.util.TestOppdragMedAvstemmingsdato
-import org.junit.jupiter.api.Assertions
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.slf4j.LoggerFactory
@@ -87,7 +88,7 @@ class GrensesnittavstemmingIdTest(
         tidligereKjørteGrensesnittavstemmingerRepository.insert(TidligereKjørtGrensesnittavstemming(uuid))
 
         val lagretKjørtGrensesnittavstemming = tidligereKjørteGrensesnittavstemmingerRepository.findById(uuid)
-        Assertions.assertNotNull(lagretKjørtGrensesnittavstemming)
+        assertNotNull(lagretKjørtGrensesnittavstemming)
     }
 
     @Test
@@ -118,7 +119,7 @@ class GrensesnittavstemmingIdTest(
         )
 
         val fullførtMeldinger = listAppender.list.filter { "Fullført grensesnittavstemming" in it.message }
-        Assertions.assertEquals(1, fullførtMeldinger.size)
+        assertEquals(1, fullførtMeldinger.size)
     }
 
     @Test
@@ -139,7 +140,7 @@ class GrensesnittavstemmingIdTest(
         )
 
         val fullførtMeldinger = listAppender.list.filter { "Fullført grensesnittavstemming" in it.message }
-        Assertions.assertEquals(1, fullførtMeldinger.size)
+        assertEquals(1, fullførtMeldinger.size)
     }
 
     @Test
@@ -169,7 +170,7 @@ class GrensesnittavstemmingIdTest(
         )
 
         val fullførtMeldinger = listAppender.list.filter { "Fullført grensesnittavstemming" in it.message }
-        Assertions.assertEquals(2, fullførtMeldinger.size)
+        assertEquals(2, fullførtMeldinger.size)
     }
 
     @Test
@@ -199,7 +200,7 @@ class GrensesnittavstemmingIdTest(
         )
 
         val fullførtMeldinger = listAppender.list.filter { "Fullført grensesnittavstemming" in it.message }
-        Assertions.assertEquals(2, fullførtMeldinger.size)
+        assertEquals(2, fullførtMeldinger.size)
     }
 
     private fun opprettUtbetalingsoppdrag() {
