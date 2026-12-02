@@ -4,6 +4,7 @@ import no.nav.system.os.entiteter.typer.simpletypes.KodeStatusLinje
 import no.nav.system.os.tjenester.simulerfpservice.simulerfpserviceservicetypes.Oppdragslinje
 import java.lang.IllegalArgumentException
 import java.time.LocalDate
+import java.time.YearMonth
 import java.time.format.DateTimeFormatter
 import java.util.Collections
 
@@ -380,6 +381,17 @@ class PeriodeGenerator {
 
     private fun lagOpphørOgYtelse(oppdragslinjeList: List<Oppdragslinje>) {
         for (oppdragslinje in oppdragslinjeList) {
+            val vedtakTom =
+                oppdragslinje.datoVedtakTom?.let { LocalDate.parse(it, dateTimeFormatter) }
+                    ?: YearMonth
+                        .from(
+                            maxOf(
+                                LocalDate.now(),
+                                LocalDate.parse(oppdragslinje.datoVedtakFom, dateTimeFormatter),
+                                oppdragslinje.datoStatusFom?.let { LocalDate.parse(it, dateTimeFormatter) } ?: LocalDate.MIN,
+                            ),
+                        ).plusMonths(1)
+                        .atEndOfMonth()
             assert(oppdragslinje.typeSats == "MND" || oppdragslinje.typeSats == "DAG") {
                 "Forventet at typeSats er enten DAG eller MND, men typeSats var: " + oppdragslinje.typeSats
             }
@@ -391,7 +403,7 @@ class PeriodeGenerator {
                     opphørsPerioder.add(
                         Periode(
                             LocalDate.parse(oppdragslinje.datoStatusFom, dateTimeFormatter),
-                            LocalDate.parse(oppdragslinje.datoVedtakTom, dateTimeFormatter),
+                            vedtakTom,
                             oppdragslinje.sats,
                             oppdragslinje.typeSats,
                             oppdragslinje.kodeKlassifik,
@@ -401,7 +413,7 @@ class PeriodeGenerator {
                     opphørsPerioder.add(
                         Periode(
                             LocalDate.parse(oppdragslinje.datoVedtakFom, dateTimeFormatter),
-                            LocalDate.parse(oppdragslinje.datoVedtakTom, dateTimeFormatter),
+                            vedtakTom,
                             oppdragslinje.sats,
                             oppdragslinje.typeSats,
                             oppdragslinje.kodeKlassifik,
@@ -412,7 +424,7 @@ class PeriodeGenerator {
                 ytelsesPerioder.add(
                     Periode(
                         LocalDate.parse(oppdragslinje.datoVedtakFom, dateTimeFormatter),
-                        LocalDate.parse(oppdragslinje.datoVedtakTom, dateTimeFormatter),
+                        vedtakTom,
                         oppdragslinje.sats,
                         oppdragslinje.typeSats,
                         oppdragslinje.kodeKlassifik,
