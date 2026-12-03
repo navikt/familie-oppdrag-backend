@@ -58,6 +58,23 @@ internal class OppdragLagerRepositoryJdbcTest {
     }
 
     @Test
+    fun `lagrer og henter utbetalingsoppdrag uten sluttdato`() {
+        val mal = utbetalingsoppdragMedTilfeldigAktoer()
+        val utbetalingsoppdrag = mal.copy(utbetalingsperiode = mal.utbetalingsperiode.map { it.copy(vedtakdatoTom = null, opphør = null) })
+        val oppdragLager = utbetalingsoppdrag.somOppdragLager.copy(status = OppdragStatus.KVITTERT_OK)
+
+        oppdragLagerRepository.opprettOppdrag(oppdragLager)
+
+        assertEquals(utbetalingsoppdrag, oppdragLagerRepository.hentUtbetalingsoppdrag(oppdragLager.id))
+        val avstemming =
+            oppdragLagerRepository
+                .hentUtbetalingsoppdragForKonsistensavstemming(oppdragLager.fagsystem, setOf(oppdragLager.behandlingId))
+                .single()
+        assertEquals(utbetalingsoppdrag, avstemming.utbetalingsoppdrag)
+        assertThat(oppdragLagerRepository.hentOppdrag(oppdragLager.id).utgåendeOppdrag).doesNotContain("datoVedtakTom")
+    }
+
+    @Test
     fun skal_ikke_lagre_duplikat() {
         val oppdragLager = utbetalingsoppdragMedTilfeldigAktoer().somOppdragLager
 

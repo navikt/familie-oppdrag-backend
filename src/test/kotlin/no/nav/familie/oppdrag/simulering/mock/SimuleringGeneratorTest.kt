@@ -7,10 +7,52 @@ import no.nav.system.os.tjenester.simulerfpservice.simulerfpserviceservicetypes.
 import no.nav.system.os.tjenester.simulerfpservice.simulerfpserviceservicetypes.Oppdragslinje
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.NullSource
+import org.junit.jupiter.params.provider.ValueSource
 import java.math.BigDecimal
+import java.time.LocalDate
+import java.time.YearMonth
 
 internal class SimuleringGeneratorTest {
     private val simuleringGenerator = SimuleringGenerator()
+
+    @Test
+    fun `simulerer løpende ytelse uten sluttdato`() {
+        val request = opprettSimulerBeregningRequest("12345678901", "NY")
+        val fom = YearMonth.now().minusMonths(1).atDay(1)
+        request.request.oppdrag.oppdragslinje.add(
+            opprettOppdragslinje("NY", null, 1330, "12345678901", fom.toString(), null, null),
+        )
+
+        val response = simuleringGenerator.opprettSimuleringsResultat(request)
+
+        val periode =
+            response.response.simulering.beregningsPeriode
+                .single()
+        val sisteMåned = if (LocalDate.now().dayOfMonth <= 19) YearMonth.now() else YearMonth.now().plusMonths(1)
+        assertThat(periode.periodeFom).isEqualTo(fom.toString())
+        assertThat(periode.periodeTom).isEqualTo(sisteMåned.atEndOfMonth().toString())
+    }
+
+    @ParameterizedTest
+    @NullSource
+    @ValueSource(strings = ["2020-07-01"])
+    fun `simulerer opphør av løpende ytelse uten sluttdato`(datoStatusFom: String?) {
+        val request = opprettSimulerBeregningRequest("12345678901", "ENDR")
+        request.request.oppdrag.oppdragslinje.add(
+            opprettOppdragslinje("ENDR", KodeStatusLinje.OPPH, 1330, "12345678901", "2020-07-01", null, datoStatusFom),
+        )
+
+        val response = simuleringGenerator.opprettSimuleringsResultat(request)
+
+        val periode =
+            response.response.simulering.beregningsPeriode
+                .single()
+        val sisteMåned = if (LocalDate.now().dayOfMonth <= 19) YearMonth.now().minusMonths(1) else YearMonth.now()
+        assertThat(periode.periodeFom).isEqualTo("2020-07-01")
+        assertThat(periode.periodeTom).isEqualTo(sisteMåned.atEndOfMonth().toString())
+    }
 
     @Test
     fun `Simulering av ny ytelse med positivt resultat over 6 måneder`() {
@@ -198,7 +240,7 @@ internal class SimuleringGeneratorTest {
         sats: Long,
         utbetalesTilId: String,
         datoVedtakFom: String,
-        datoVedtakTom: String,
+        datoVedtakTom: String?,
         datoStatusFom: String?,
     ): Oppdragslinje {
         val oppdragslinje = Oppdragslinje()

@@ -6,10 +6,22 @@ import org.springframework.context.ConfigurableApplicationContext
 import org.springframework.context.annotation.ComponentScan
 import org.springframework.context.annotation.Configuration
 import org.testcontainers.containers.GenericContainer
+import org.testcontainers.images.builder.Transferable
 
 @Configuration
 @ComponentScan("no.nav.familie.oppdrag")
 class TestConfig
+
+fun <T : GenericContainer<T>> T.medMqmAutoritet(): T =
+    withCopyToContainer(
+        Transferable.of(
+            """
+            SET AUTHREC PRINCIPAL('mqm') OBJTYPE(QMGR) AUTHADD(ALL)
+            SET AUTHREC PROFILE('**') PRINCIPAL('mqm') OBJTYPE(QUEUE) AUTHADD(ALL)
+            """.trimIndent(),
+        ),
+        "/etc/mqm/99-mqm-autoritet.mqsc",
+    )
 
 object Containers {
     var ibmMQContainer =
@@ -17,6 +29,7 @@ object Containers {
             .withEnv("LICENSE", "accept")
             .withEnv("MQ_QMGR_NAME", "QM1")
             .withEnv("persistance.enabled", "true")
+            .medMqmAutoritet()
             .withExposedPorts(1414)
 
     class MyGeneralContainer(

@@ -97,7 +97,11 @@ class OppdragController(
             .runCatching { oppdragService.hentStatusForOppdrag(oppdragId) }
             .fold(
                 onFailure = {
-                    notFound("Fant ikke oppdrag med id $oppdragId")
+                    if (it is NoSuchElementException) {
+                        notFound("Fant ikke oppdrag med id $oppdragId")
+                    } else {
+                        illegalState("Klarte ikke hente status for oppdrag med id $oppdragId", it)
+                    }
                 },
                 onSuccess = {
                     if (!listOf(OppdragStatus.KVITTERT_OK, OppdragStatus.LAGT_PÅ_KØ).contains(it.status)) {

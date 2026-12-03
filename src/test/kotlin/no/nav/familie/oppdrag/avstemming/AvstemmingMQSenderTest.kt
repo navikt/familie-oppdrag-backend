@@ -12,7 +12,7 @@ import no.nav.familie.oppdrag.util.Containers
 import no.nav.familie.oppdrag.util.TestOppdragMedAvstemmingsdato
 import no.nav.virksomhet.tjenester.avstemming.informasjon.konsistensavstemmingsdata.v1.Konsistensavstemmingsdata
 import no.nav.virksomhet.tjenester.avstemming.meldinger.v1.Avstemmingsdata
-import org.junit.jupiter.api.Assertions
+import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.condition.DisabledIfEnvironmentVariable
 import org.springframework.jms.connection.UserCredentialsConnectionFactoryAdapter
@@ -57,7 +57,7 @@ class AvstemmingMQSenderTest {
     fun skal_ikke_sende_avstemming_når_avskrudd() {
         val avstemmingSender = AvstemmingSenderMQ(jmsTemplate, "false")
 
-        Assertions.assertThrows(UnsupportedOperationException::class.java) {
+        assertThrows(UnsupportedOperationException::class.java) {
             avstemmingSender.sendKonsistensAvstemming(lagTestKonsistensavstemming()[0])
         }
 
