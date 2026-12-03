@@ -1,6 +1,7 @@
 package no.nav.familie.oppdrag
 
 import no.nav.familie.oppdrag.config.ApplicationConfig
+import no.nav.familie.oppdrag.util.medMqmAutoritet
 import org.springframework.boot.builder.SpringApplicationBuilder
 import org.testcontainers.containers.GenericContainer
 import org.testcontainers.containers.PostgreSQLContainer
@@ -21,6 +22,7 @@ object DevPsqlMqLauncher {
             KGenericContainer("ibmcom/mq")
                 .withEnv("LICENSE", "accept")
                 .withEnv("MQ_QMGR_NAME", "QM1")
+                .medMqmAutoritet()
                 .withExposedPorts(1414, 9443)
 
         mq.start()
