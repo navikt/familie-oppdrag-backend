@@ -22,7 +22,7 @@
         <kotlin.version>2.4.21</kotlin.version>
         <main-class>no.nav.familie.oppdrag.LauncherKt</main-class>
         <felles.version>4.20261201090128_8481ade</felles.version>
-	    <kontrakter.version>4.0_20261130085732_6191abd</kontrakter.version>
+	    <kontrakter.version>4.0_20261207144832_0b9dfa8</kontrakter.version>
 
         <!--
         denne må oppdateres manuellt då eks `mvn versions:update-properties` henter versjon 2023.
