@@ -28,11 +28,11 @@
         denne må oppdateres manuellt då eks `mvn versions:update-properties` henter versjon 2023.
         https://github.com/navikt/common-java-modules/releases
         -->
-        <common-java-modules.version>4.2026.06.09_07.11-eccd6d131c44</common-java-modules.version>
+        <common-java-modules.version>4.2026.12.15_09.08-865fd52fdb23</common-java-modules.version>
         <jaxb.version>4.0.9</jaxb.version>
         <cxf.version>4.2.5</cxf.version>
 
-        <mockk.version>1.14.12</mockk.version>
+        <mockk.version>1.14.13</mockk.version>
         <testcontainers.version>1.21.4</testcontainers.version>
         <tjenestespesifikasjoner.version>1.0_20261214151317_2fda8b5</tjenestespesifikasjoner.version>
         <springdoc.version>3.2.1</springdoc.version>
@@ -256,12 +256,12 @@
 
 
         <dependency>
-            <groupId>com.github.navikt.common-java-modules</groupId>
+            <groupId>no.nav.common</groupId>
             <artifactId>cxf</artifactId>
             <version>${common-java-modules.version}</version>
             <exclusions>
                 <exclusion>
-                    <groupId>com.github.navikt.common-java-modules</groupId>
+                    <groupId>no.nav.common</groupId>
                     <artifactId>log</artifactId>
                 </exclusion>
             </exclusions>
