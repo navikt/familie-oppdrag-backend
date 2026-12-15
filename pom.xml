@@ -256,12 +256,12 @@
 
 
         <dependency>
-            <groupId>com.github.navikt.common-java-modules</groupId>
+            <groupId>no.nav.common</groupId>
             <artifactId>cxf</artifactId>
             <version>${common-java-modules.version}</version>
             <exclusions>
                 <exclusion>
-                    <groupId>com.github.navikt.common-java-modules</groupId>
+                    <groupId>no.nav.common</groupId>
                     <artifactId>log</artifactId>
                 </exclusion>
             </exclusions>
