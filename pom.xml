@@ -19,7 +19,7 @@
         <sha1/>
         <changelist>-SNAPSHOT</changelist>
         <jvmTarget>25</jvmTarget>
-        <kotlin.version>2.4.21</kotlin.version>
+        <kotlin.version>2.5.0</kotlin.version>
         <main-class>no.nav.familie.oppdrag.LauncherKt</main-class>
         <felles.version>4.20261214132834_f07f34a</felles.version>
 	    <kontrakter.version>4.0_20261214141250_5665444</kontrakter.version>
@@ -32,7 +32,7 @@
         <jaxb.version>4.0.9</jaxb.version>
         <cxf.version>4.2.5</cxf.version>
 
-        <mockk.version>1.14.12</mockk.version>
+        <mockk.version>1.14.13</mockk.version>
         <testcontainers.version>1.21.4</testcontainers.version>
         <tjenestespesifikasjoner.version>1.0_20261214151317_2fda8b5</tjenestespesifikasjoner.version>
         <springdoc.version>3.2.1</springdoc.version>
