@@ -2,13 +2,19 @@ package no.nav.familie.oppdrag.tss
 
 import io.mockk.every
 import io.mockk.mockk
+import io.mockk.slot
 import jakarta.jms.Message
+import jakarta.jms.Session
+import no.nav.familie.oppdrag.iverksetting.Jaxb
 import no.nav.familie.oppdrag.tss.TssSamhandlerIdentType.ORGNR
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.CsvSource
 import org.springframework.jms.core.JmsTemplate
+import org.springframework.jms.core.MessageCreator
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
@@ -25,6 +31,35 @@ internal class TssOppslagServiceTest {
         every { jmsTemplate.defaultDestinationName } returns "mockketKø"
         every { jmsTemplate.connectionFactory } returns mockk(relaxed = true)
         every { jmsTemplate.sendAndReceive(any()) } returns mockedMessage
+    }
+
+    @ParameterizedTest
+    @CsvSource(
+        "ORGNR, 927288710, 00927288710",
+        "ORGNR, 00927288710, 00927288710",
+        "TSS, 927288710, 927288710",
+    )
+    fun `Skal formatere identifikatoren i B910-forespørselen`(
+        type: TssSamhandlerIdentType,
+        ident: String,
+        forventetIdent: String,
+    ) {
+        val xml = slot<String>()
+        val session = mockk<Session>()
+        every { session.createTextMessage(capture(xml)) } returns mockk(relaxed = true)
+        every { jmsTemplate.sendAndReceive(any()) } answers {
+            firstArg<MessageCreator>().createMessage(session)
+            mockedMessage
+        }
+        every { mockedMessage.getBody(String::class.java) } returns lesFil("tss-910-response.xml")
+
+        service.hentSamhandlerDataForOrganisasjonB910(TssSamhandlerIdent(ident, type))
+
+        val forespørsel =
+            Jaxb
+                .tilTssSamhandlerData(xml.captured)
+                .tssInputData.tssServiceRutine.samhandlerIDataB910
+        assertEquals(forventetIdent, if (type == ORGNR) forespørsel.ofFid.idOff else forespørsel.idOffTSS)
     }
 
     @Test
