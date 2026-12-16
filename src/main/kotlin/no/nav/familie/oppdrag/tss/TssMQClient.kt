@@ -93,6 +93,7 @@ class TssMQClient(
                 tssInputData = tssSamhandlerDataTssInputData
             }
         val xml = Jaxb.tilXml(tssSamhandlerData)
+        logger.info("TSS input: $xml")
         val rawResponse = kallTss(xml)
         return Jaxb.tilTssSamhandlerData(rawResponse)
     }
