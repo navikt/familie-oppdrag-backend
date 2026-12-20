@@ -35,7 +35,7 @@
         <mockk.version>1.14.13</mockk.version>
         <testcontainers.version>1.21.4</testcontainers.version>
         <tjenestespesifikasjoner.version>1.0_20261214151317_2fda8b5</tjenestespesifikasjoner.version>
-        <springdoc.version>3.2.1</springdoc.version>
+        <springdoc.version>3.3.0</springdoc.version>
 
     </properties>
 
@@ -384,7 +384,7 @@
         <dependency>
             <groupId>no.nav.security</groupId>
             <artifactId>mock-oauth2-server</artifactId>
-            <version>8.0.0</version>
+            <version>8.0.1</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
