@@ -1,11 +1,11 @@
 package no.nav.familie.oppdrag.repository
 
 class SimuleringLagerTjenesteE2E : SimuleringLagerTjeneste {
-    override fun lagreINyTransaksjon(simuleringsLager: SimuleringLager) {
+    override fun lagreINyTransaksjon(simuleringLager: SimuleringLager) {
         TODO("")
     }
 
-    override fun oppdater(simuleringsLager: SimuleringLager) {
+    override fun oppdater(simuleringLager: SimuleringLager) {
         TODO("")
     }
 
