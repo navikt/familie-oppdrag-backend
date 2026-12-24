@@ -10,8 +10,8 @@ import org.springframework.web.client.body
 
 @Service
 class SokosOppdragProxyKlient(
-    @Value("\${SOKOS_OPPDRAG_PROXY_URL}") private val sokosOppdragProxyUrl: String,
-    @Qualifier("sokosOppdragProxyRestClient") private val restClient: RestClient,
+    @param:Value("\${SOKOS_OPPDRAG_PROXY_URL}") private val sokosOppdragProxyUrl: String,
+    @param:Qualifier("sokosOppdragProxyRestClient") private val restClient: RestClient,
 ) {
     fun simulerBeregning(request: SokosSimulerBeregningRequest): SokosSimulerBeregningResponse =
         try {

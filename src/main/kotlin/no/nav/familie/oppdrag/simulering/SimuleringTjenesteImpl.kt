@@ -35,10 +35,10 @@ import java.time.LocalDate
 @ApplicationScope
 @Profile("!e2e")
 class SimuleringTjenesteImpl(
-    @Autowired val simuleringSender: SimuleringSender,
-    @Autowired val simulerBeregningRequestMapper: SimulerBeregningRequestMapper,
-    @Autowired val simuleringLagerTjeneste: SimuleringLagerTjeneste,
-    @Autowired val sokosSimuleringSkyggekjører: SokosSimuleringSkyggekjører,
+    @param:Autowired val simuleringSender: SimuleringSender,
+    @param:Autowired val simulerBeregningRequestMapper: SimulerBeregningRequestMapper,
+    @param:Autowired val simuleringLagerTjeneste: SimuleringLagerTjeneste,
+    @param:Autowired val sokosSimuleringSkyggekjører: SokosSimuleringSkyggekjører,
 ) : SimuleringTjeneste {
     val simuleringResultatTransformer = SimuleringResultatTransformer()
 

@@ -17,8 +17,8 @@ import org.springframework.context.annotation.Profile
 
 @Configuration
 class ServiceConfig(
-    @Value("\${SECURITYTOKENSERVICE_URL}") private val stsUrl: String,
-    @Value("\${OPPDRAG_SERVICE_URL}") private val simulerFpServiceUrl: String,
+    @param:Value("\${SECURITYTOKENSERVICE_URL}") private val stsUrl: String,
+    @param:Value("\${OPPDRAG_SERVICE_URL}") private val simulerFpServiceUrl: String,
 ) {
     @Bean
     fun stsConfig(

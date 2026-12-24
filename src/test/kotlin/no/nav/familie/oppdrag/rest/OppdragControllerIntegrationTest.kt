@@ -39,9 +39,9 @@ import kotlin.test.assertEquals
 @DisabledIfEnvironmentVariable(named = "CIRCLECI", matches = "true")
 @Testcontainers
 internal class OppdragControllerIntegrationTest(
-    @Autowired private val oppdragService: OppdragService,
-    @Autowired private val oppdragMapper: OppdragMapper,
-    @Autowired private val oppdragLagerRepository: OppdragLagerRepository,
+    @param:Autowired private val oppdragService: OppdragService,
+    @param:Autowired private val oppdragMapper: OppdragMapper,
+    @param:Autowired private val oppdragLagerRepository: OppdragLagerRepository,
 ) {
     private val featureToggleService = mockk<FeatureToggleService>()
     private val oppdragController = OppdragController(oppdragService, oppdragMapper)

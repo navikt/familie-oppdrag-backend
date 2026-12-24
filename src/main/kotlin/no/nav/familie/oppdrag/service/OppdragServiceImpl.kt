@@ -19,8 +19,8 @@ import org.springframework.transaction.annotation.Transactional
 @Service
 @Profile("!e2e")
 class OppdragServiceImpl(
-    @Autowired private val oppdragSender: OppdragSender,
-    @Autowired private val oppdragLagerRepository: OppdragLagerRepository,
+    @param:Autowired private val oppdragSender: OppdragSender,
+    @param:Autowired private val oppdragLagerRepository: OppdragLagerRepository,
 ) : OppdragService {
     @Transactional(rollbackFor = [Throwable::class])
     override fun opprettOppdrag(

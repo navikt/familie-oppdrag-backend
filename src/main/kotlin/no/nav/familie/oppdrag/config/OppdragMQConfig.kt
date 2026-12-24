@@ -30,14 +30,14 @@ private const val UTF_8_WITH_PUA = 1208
 
 @Configuration
 class OppdragMQConfig(
-    @Value("\${oppdrag.mq.hostname}") val hostname: String,
-    @Value("\${oppdrag.mq.queuemanager}") val queuemanager: String,
-    @Value("\${oppdrag.mq.channel}") val channel: String,
-    @Value("\${oppdrag.mq.send}") val sendQueue: String,
-    @Value("\${oppdrag.mq.avstemming}") val avstemmingQueue: String,
-    @Value("\${oppdrag.mq.tss}") val tssQueue: String,
-    @Value("\${oppdrag.mq.port}") val port: Int,
-    @Value("\${oppdrag.mq.mottak.enabled:false}") val mottakEnabled: Boolean,
+    @param:Value("\${oppdrag.mq.hostname}") val hostname: String,
+    @param:Value("\${oppdrag.mq.queuemanager}") val queuemanager: String,
+    @param:Value("\${oppdrag.mq.channel}") val channel: String,
+    @param:Value("\${oppdrag.mq.send}") val sendQueue: String,
+    @param:Value("\${oppdrag.mq.avstemming}") val avstemmingQueue: String,
+    @param:Value("\${oppdrag.mq.tss}") val tssQueue: String,
+    @param:Value("\${oppdrag.mq.port}") val port: Int,
+    @param:Value("\${oppdrag.mq.mottak.enabled:false}") val mottakEnabled: Boolean,
 ) {
     private val logger = LoggerFactory.getLogger(javaClass)
     private val secureLogger = LoggerFactory.getLogger("secureLogger")

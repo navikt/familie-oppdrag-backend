@@ -25,7 +25,7 @@ import org.springframework.web.bind.annotation.RestController
     produces = [MediaType.APPLICATION_JSON_VALUE],
 )
 class SimuleringController(
-    @Autowired val simuleringTjeneste: SimuleringTjeneste,
+    @param:Autowired val simuleringTjeneste: SimuleringTjeneste,
 ) {
     val logger: Logger = LoggerFactory.getLogger(SimuleringController::class.java)
 

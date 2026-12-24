@@ -28,8 +28,8 @@ import java.util.UUID
 @RequestMapping("/api")
 @Validated
 class AvstemmingController(
-    @Autowired val grensesnittavstemmingService: GrensesnittavstemmingService,
-    @Autowired val konsistensavstemmingService: KonsistensavstemmingService,
+    @param:Autowired val grensesnittavstemmingService: GrensesnittavstemmingService,
+    @param:Autowired val konsistensavstemmingService: KonsistensavstemmingService,
 ) {
     @PostMapping(path = ["/grensesnittavstemming"])
     fun grensesnittavstemming(

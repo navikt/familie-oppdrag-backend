@@ -15,7 +15,7 @@ import java.util.UUID
 
 @Service
 class TssMQClient(
-    @Qualifier("jmsTemplateTss") private val jmsTemplateTss: JmsTemplate,
+    @param:Qualifier("jmsTemplateTss") private val jmsTemplateTss: JmsTemplate,
 ) {
     private val logger: Logger = LoggerFactory.getLogger(this::class.java)
     private val secureLogger: Logger = LoggerFactory.getLogger("secureLogger")
