@@ -6,10 +6,10 @@ import java.math.BigDecimal
 
 // Bare feltene vi bruker fra Swagger-kontrakten til sokos-oppdrag-proxy. Proxyen fyller ut resten av requesten.
 data class SokosSimulerBeregningRequest(
-    @JsonProperty("OsSimulerBeregningOperation") val operation: Operation,
+    @param:JsonProperty("OsSimulerBeregningOperation") val operation: Operation,
 ) {
     data class Operation(
-        @JsonProperty("ZS1ICont") val container: Container,
+        @param:JsonProperty("ZS1ICont") val container: Container,
     )
 
     data class Container(
@@ -72,10 +72,10 @@ data class SokosSimulerBeregningRequest(
 
 // Alt er nullable fordi proxyen sender null for felt og lister som mangler. Ukjente felt ignoreres.
 data class SokosSimulerBeregningResponse(
-    @JsonProperty("OsSimulerBeregningOperationResponse") val operationResponse: OperationResponse? = null,
+    @param:JsonProperty("OsSimulerBeregningOperationResponse") val operationResponse: OperationResponse? = null,
 ) {
     data class OperationResponse(
-        @JsonProperty("ZS1OCont") val container: Container? = null,
+        @param:JsonProperty("ZS1OCont") val container: Container? = null,
     )
 
     data class Container(

@@ -23,7 +23,7 @@ class GrensesnittavstemmingService(
     private val avstemmingSender: AvstemmingSender,
     private val oppdragLagerRepository: OppdragLagerRepository,
     private val tidligereKjørteGrensesnittavstemmingerRepository: TidligereKjørteGrensesnittavstemmingerRepository,
-    @Value("\${grensesnitt.antall:7000}") private val antall: Int,
+    @param:Value("\${grensesnitt.antall:7000}") private val antall: Int,
 ) {
     private val secureLogger = LoggerFactory.getLogger("secureLogger")
     private var countere: MutableMap<String, Map<String, Counter>> = HashMap()

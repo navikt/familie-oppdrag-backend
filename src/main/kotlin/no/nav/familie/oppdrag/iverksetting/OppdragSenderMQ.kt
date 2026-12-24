@@ -13,8 +13,8 @@ import org.springframework.stereotype.Service
 @Profile("!e2e")
 class OppdragSenderMQ(
     val jmsTemplateUtgående: JmsTemplate,
-    @Value("\${oppdrag.mq.enabled}") val erEnabled: String,
-    @Value("\${oppdrag.mq.mottak}") val kvitteringsKø: String,
+    @param:Value("\${oppdrag.mq.enabled}") val erEnabled: String,
+    @param:Value("\${oppdrag.mq.mottak}") val kvitteringsKø: String,
 ) : OppdragSender {
     override fun sendOppdrag(oppdrag: Oppdrag): String {
         if (!erEnabled.toBoolean()) {

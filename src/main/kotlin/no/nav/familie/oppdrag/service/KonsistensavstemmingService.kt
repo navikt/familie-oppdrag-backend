@@ -183,7 +183,7 @@ class KonsistensavstemmingService(
                             .filter { utbetalingsperiode -> aktuellePeriodeIderForFagsak.contains(utbetalingsperiode.periodeId) }
                             // Setter aktivt fødselsnummer på behandling som mottok fra fagsystem
                             .map { utbetalingsperiode ->
-                                utbetalingsperiode.copy(utbetalesTil = utbetalesTil ?: utbetalingsperiode.utbetalesTil)
+                                utbetalingsperiode.copy(utbetalesTil = utbetalesTil)
                             }
                     }
                     // Dersom det finnes opphør i fagsaken hvor vi har opphørt ved å avkorte en eksisterende periode vil perioden forekomme minimum 2 ganger i listen.

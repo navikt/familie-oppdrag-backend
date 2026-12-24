@@ -38,13 +38,13 @@ import java.util.UUID
 @SpringBootTest(classes = [TestConfig::class])
 @Testcontainers
 class GrensesnittavstemmingIdTest(
-    @Autowired
+    @param:Autowired
     val tidligereKjørteGrensesnittavstemmingerRepository: TidligereKjørteGrensesnittavstemmingerRepository,
-    @Autowired
+    @param:Autowired
     val jdbcTemplate: JdbcTemplate,
-    @Autowired
+    @param:Autowired
     val oppdragLagerRepository: OppdragLagerRepository,
-    @Autowired val oppdragMapper: OppdragMapper,
+    @param:Autowired val oppdragMapper: OppdragMapper,
 ) {
     val avstemmingSender: AvstemmingSender = mockk()
 
