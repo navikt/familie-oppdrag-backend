@@ -19,7 +19,7 @@
 			"vedtakdatoTom": "2022-10-31",
 			"sats": 2450,
 			"satsType": "MND",
-			"utbetalesTil": "21078804863",
+			"utbetalesTil": "21478827404",
 			"behandlingId": 2054,
 			"utbetalingsgrad": 12
 		},
@@ -34,7 +34,7 @@
 			"vedtakdatoTom": "2022-05-31",
 			"sats": 2450,
 			"satsType": "MND",
-			"utbetalesTil": "21078804863",
+			"utbetalesTil": "21478827404",
 			"behandlingId": 2054,
 			"utbetalingsgrad": 12
 		},
@@ -49,7 +49,7 @@
 			"vedtakdatoTom": "2022-12-31",
 			"sats": 19950,
 			"satsType": "MND",
-			"utbetalesTil": "21078804863",
+			"utbetalesTil": "21478827404",
 			"behandlingId": 2054,
 			"utbetalingsgrad": 100
 		}
